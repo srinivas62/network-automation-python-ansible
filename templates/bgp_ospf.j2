@@ -1,0 +1,7 @@
+{# BGP + OSPF baseline — Cisco IOS style, values from inventory #}
+router ospf 1
+ network {{ ospf_network | default('10.0.0.0') }} {{ ospf_wildcard | default('0.0.255.255') }} area 0
+ exit
+router bgp {{ asn }}
+ neighbor {{ bgp_neighbor }} remote-as {{ bgp_neighbor_asn }}
+ exit
