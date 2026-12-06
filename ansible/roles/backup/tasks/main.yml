@@ -1,0 +1,13 @@
+---
+# Role: backup — timestamped running-config backup per device.
+- name: Ensure backup directory exists
+  ansible.builtin.file:
+    path: "{{ backup_dir | default(playbook_dir + '/../backups') }}"
+    state: directory
+    mode: "0755"
+
+- name: Back up running config (mock — local sample config)
+  ansible.builtin.command:
+    cmd: python3 main.py backup
+    chdir: "{{ playbook_dir }}/../.."
+  changed_when: false
