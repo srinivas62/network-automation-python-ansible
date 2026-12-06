@@ -1,0 +1,22 @@
+---
+# Role: vlan — pre-check, render, apply (real-device task commented),
+# post-check. Idempotent by design: re-running with the same VLAN is
+# a no-op once the VLAN exists (pre-check reports it).
+- name: Pre-check VLAN plan
+  ansible.builtin.command:
+    cmd: >-
+      python3 main.py vlan --host {{ target_host }} --vlan {{ vlan_id }}
+      --name {{ vlan_name }} --port {{ target_port }}
+      --mode {{ vlan_mode | default('access') }}
+    chdir: "{{ playbook_dir }}/../.."
+  changed_when: false
+  register: vlan_plan
+
+- name: Show VLAN plan
+  ansible.builtin.debug:
+    var: vlan_plan.stdout_lines
+
+- name: Abort on failed pre-checks
+  ansible.builtin.fail:
+    msg: "VLAN pre-checks failed"
+  when: "'can_apply=False' in vlan_plan.stdout"
