@@ -1,0 +1,9 @@
+# Runtime dependencies — Python 3.12 / 3.13
+# Minimum versions are the latest stable releases verified 2026-12-06.
+# Dependencies are intentionally unpinned above the floor so a fresh
+# install gets the newest compatible release (pip resolves the rest).
+netmiko>=4.8.0
+napalm>=5.2.0
+paramiko>=5.1.0
+jinja2>=3.1.6
+pyyaml>=6.0.4

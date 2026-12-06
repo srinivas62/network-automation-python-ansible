@@ -1,0 +1,4 @@
+hostname,ip,vendor,model
+core-sw-01,10.0.10.11,Cisco,Catalyst 9300
+edge-rtr-01,10.0.10.12,Cisco,ISR 4331
+access-sw-01,10.0.10.13,Cisco,Catalyst 9200

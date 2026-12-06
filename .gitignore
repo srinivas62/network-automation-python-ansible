@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+*.log
+output/
+.DS_Store
+.vscode/
+*.retry
+# Real device backups can contain sensitive data — never commit them.
+# (The committed sample backup in backups/ is the only exception.)
+backups/*.cfg
+!backups/sample-core-01_2026-12-02.cfg
+backups/*.txt
+reports/discovery.json
+reports/discovery.csv
+reports/health_report.json
+reports/health_report.csv
+.pytest_cache/
+htmlcov/
+.coverage
