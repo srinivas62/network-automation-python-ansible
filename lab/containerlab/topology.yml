@@ -1,0 +1,39 @@
+# Containerlab topology — 2 spine routers + 2 leaf switches + endpoints.
+# FRRouting (FRR) provides the routing stack; vEOS-style images can be
+# substituted where licensed. No physical hardware required.
+# Deploy:  containerlab deploy -t lab/containerlab/topology.yml
+# Destroy: containerlab destroy -t lab/containerlab/topology.yml
+name: netauto-lab
+topology:
+  defaults:
+    kind: linux
+    image: frrouting/frr:latest
+  nodes:
+    spine-01:
+      kind: frr
+      mgmt-ipv4: 10.0.0.11
+    spine-02:
+      kind: frr
+      mgmt-ipv4: 10.0.0.12
+    leaf-01:
+      kind: frr
+      mgmt-ipv4: 10.0.0.13
+    leaf-02:
+      kind: frr
+      mgmt-ipv4: 10.0.0.14
+    host-01:
+      kind: linux
+      image: alpine:latest
+      mgmt-ipv4: 10.0.10.101
+    host-02:
+      kind: linux
+      image: alpine:latest
+      mgmt-ipv4: 10.0.20.101
+  links:
+    - endpoints: ["spine-01:eth1", "spine-02:eth1"]
+    - endpoints: ["spine-01:eth2", "leaf-01:eth1"]
+    - endpoints: ["spine-01:eth3", "leaf-02:eth1"]
+    - endpoints: ["spine-02:eth2", "leaf-01:eth2"]
+    - endpoints: ["spine-02:eth3", "leaf-02:eth2"]
+    - endpoints: ["leaf-01:eth3", "host-01:eth1"]
+    - endpoints: ["leaf-02:eth3", "host-02:eth1"]
