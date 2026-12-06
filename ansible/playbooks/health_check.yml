@@ -1,0 +1,21 @@
+---
+# Module 4 — Network health monitoring. Read-only; safe to run anytime.
+- name: Network health check
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Run Python health check (mock mode)
+      ansible.builtin.command:
+        cmd: python3 main.py health
+        chdir: "{{ playbook_dir }}/../.."
+      changed_when: false
+      register: health_out
+
+    - name: Show health results
+      ansible.builtin.debug:
+        var: health_out.stdout_lines
+
+    - name: Fail the run if any device is critical
+      ansible.builtin.fail:
+        msg: "Critical device health found — see reports/health_report.json"
+      when: "'critical' in health_out.stdout"

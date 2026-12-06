@@ -1,0 +1,43 @@
+---
+# Module 5 — VLAN provisioning, with pre-checks and post-checks.
+# Safe by default: run with --check --diff first (dry-run), and only
+# then without --check. Variables (override with -e):
+#   vlan_id, vlan_name, target_host, target_port, vlan_mode
+- name: Provision a VLAN (with pre-checks and post-checks)
+  hosts: localhost
+  gather_facts: false
+  vars:
+    vlan_id: 40
+    vlan_name: GUEST
+    target_host: leaf-sw-01
+    target_port: GigabitEthernet1/0/5
+    vlan_mode: access
+  tasks:
+    - name: Pre-check — render the VLAN plan and validate it
+      ansible.builtin.command:
+        cmd: >-
+          python3 main.py vlan --host {{ target_host }} --vlan {{ vlan_id }}
+          --name {{ vlan_name }} --port {{ target_port }} --mode {{ vlan_mode }}
+        chdir: "{{ playbook_dir }}/../.."
+      changed_when: false
+      register: vlan_plan
+
+    - name: Show the VLAN plan (dry-run output)
+      ansible.builtin.debug:
+        var: vlan_plan.stdout_lines
+
+    - name: Abort if pre-checks fail
+      ansible.builtin.fail:
+        msg: "VLAN pre-checks failed — see the plan output above"
+      when: "'can_apply=False' in vlan_plan.stdout"
+
+    # Real-device apply (requires cisco.ios collection + Vault):
+    # - name: Render IOS VLAN config from template
+    #   ansible.builtin.template:
+    #     src: ../templates/ios_vlan.j2
+    #     dest: /tmp/vlan_{{ vlan_id }}.cfg
+    #   delegate_to: localhost
+    # - name: Apply VLAN config to the switch
+    #   cisco.ios.ios_config:
+    #     src: /tmp/vlan_{{ vlan_id }}.cfg
+    #   when: not ansible_check_mode

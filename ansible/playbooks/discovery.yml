@@ -1,0 +1,26 @@
+---
+# Module 2 — Discovery. Gathers facts; never changes device config.
+# Real devices need cisco.ios / arista.eos collections and Vault credentials.
+# In this repo it runs against localhost in mock mode (see tasks).
+- name: Discover network devices
+  hosts: localhost
+  gather_facts: false
+  vars:
+    report_dir: "{{ playbook_dir }}/../../reports"
+  tasks:
+    - name: Ensure report directory exists
+      ansible.builtin.file:
+        path: "{{ report_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Run Python discovery (mock mode)
+      ansible.builtin.command:
+        cmd: python3 main.py discover
+        chdir: "{{ playbook_dir }}/../.."
+      changed_when: false
+      register: discovery_out
+
+    - name: Show discovery output
+      ansible.builtin.debug:
+        var: discovery_out.stdout_lines
