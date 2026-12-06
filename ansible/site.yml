@@ -1,0 +1,7 @@
+---
+# Master playbook — runs every phase in order, in check mode by default
+# for config-changing plays. Override with --check / --diff as shown.
+- import_playbook: playbooks/discovery.yml
+- import_playbook: playbooks/backup.yml
+- import_playbook: playbooks/health_check.yml
+- import_playbook: playbooks/vlan_provision.yml
