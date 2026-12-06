@@ -1,0 +1,5 @@
+hostname,status,reachable,interfaces_total,interfaces_up,interfaces_down,cpu_percent,memory_percent,issues
+core-rtr-01,ok,True,3,3,,12,38,
+core-rtr-02,critical,True,3,2,GigabitEthernet0/2,9,34,1 interface(s) down: GigabitEthernet0/2; OSPF neighbour(s) not Full: 10.0.0.14
+leaf-sw-01,ok,True,3,3,,7,29,
+leaf-sw-02,warning,True,3,2,Ethernet3,5,22,1 interface(s) down: Ethernet3; 1 interface(s) over error threshold

@@ -1,0 +1,28 @@
+{
+  "summary": {
+    "devices_total": 4,
+    "devices_ok": 2,
+    "devices_warning": 1,
+    "devices_critical": 1,
+    "interfaces_down_total": 2,
+    "all_issues": [
+      "core-rtr-02: 1 interface(s) down: GigabitEthernet0/2",
+      "core-rtr-02: OSPF neighbour(s) not Full: 10.0.0.14",
+      "leaf-sw-02: 1 interface(s) down: Ethernet3",
+      "leaf-sw-02: 1 interface(s) over error threshold"
+    ]
+  },
+  "devices": [
+    {"hostname": "core-rtr-01", "status": "ok", "reachable": true, "interfaces_total": 3, "interfaces_up": 3, "interfaces_down": "", "cpu_percent": 12, "memory_percent": 38, "issues": ""},
+    {"hostname": "core-rtr-02", "status": "critical", "reachable": true, "interfaces_total": 3, "interfaces_up": 2, "interfaces_down": "GigabitEthernet0/2", "cpu_percent": 9, "memory_percent": 34, "issues": "1 interface(s) down: GigabitEthernet0/2; OSPF neighbour(s) not Full: 10.0.0.14"},
+    {"hostname": "leaf-sw-01", "status": "ok", "reachable": true, "interfaces_total": 3, "interfaces_up": 3, "interfaces_down": "", "cpu_percent": 7, "memory_percent": 29, "issues": ""},
+    {"hostname": "leaf-sw-02", "status": "warning", "reachable": true, "interfaces_total": 3, "interfaces_up": 2, "interfaces_down": "Ethernet3", "cpu_percent": 5, "memory_percent": 22, "issues": "1 interface(s) down: Ethernet3; 1 interface(s) over error threshold"}
+  ],
+  "failed_interfaces": [
+    {"hostname": "core-rtr-02", "interface": "GigabitEthernet0/2", "problem": "down"},
+    {"hostname": "leaf-sw-02", "interface": "Ethernet3", "problem": "down"},
+    {"hostname": "leaf-sw-02", "interface": "Ethernet3", "problem": "high_errors"}
+  ],
+  "backups": [],
+  "note": "Sample data — generated in mock mode from simulated devices."
+}
