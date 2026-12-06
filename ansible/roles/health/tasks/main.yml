@@ -1,0 +1,12 @@
+---
+# Role: health — read-only health checks; never changes config.
+- name: Run health checks (mock mode)
+  ansible.builtin.command:
+    cmd: python3 main.py health
+    chdir: "{{ playbook_dir }}/../.."
+  changed_when: false
+  register: health_result
+
+- name: Show health results
+  ansible.builtin.debug:
+    var: health_result.stdout_lines
