@@ -1,0 +1,7 @@
+[
+  {"interface": "GigabitEthernet0/0", "mode": "access", "vlan": 10, "status": "up", "speed": "1G", "description": "Uplink to Router", "errors_in": 0},
+  {"interface": "GigabitEthernet0/1", "mode": "access", "vlan": 10, "status": "up", "speed": "1G", "description": "Workstation VLAN", "errors_in": 2},
+  {"interface": "GigabitEthernet0/2", "mode": "access", "vlan": 99, "status": "up", "speed": "1G", "description": "Printer VLAN", "errors_in": 0},
+  {"interface": "GigabitEthernet0/3", "mode": "trunk", "trunk_vlans": [10, 20, 30], "status": "up", "speed": "10G", "description": "Trunk to core", "errors_in": 5},
+  {"interface": "GigabitEthernet0/4", "mode": "trunk", "trunk_vlans": [10, 20, 99], "status": "down", "speed": "10G", "description": "", "errors_in": 240}
+]

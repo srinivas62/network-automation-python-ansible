@@ -1,0 +1,6 @@
+[
+  {"device": "core-rtr-01", "neighbor": "10.0.0.12", "state": "Full", "area": 0},
+  {"device": "core-rtr-01", "neighbor": "10.0.0.13", "state": "Full", "area": 0},
+  {"device": "core-rtr-02", "neighbor": "10.0.0.11", "state": "Full", "area": 0},
+  {"device": "core-rtr-02", "neighbor": "10.0.0.14", "state": "Init", "area": 0}
+]

@@ -1,0 +1,5 @@
+hostname,management_ip,vendor,device_type,platform,site,role,asn,os_version
+core-rtr-01,10.0.0.11,cisco,router,cisco_ios,lab-dc-01,spine,65001,IOS XE 17.9.4
+core-rtr-02,10.0.0.12,cisco,router,cisco_ios,lab-dc-01,spine,65001,IOS XE 17.9.4
+leaf-sw-01,10.0.0.13,cisco,switch,cisco_ios,lab-dc-01,leaf,65001,IOS XE 17.9.4
+leaf-sw-02,10.0.0.14,arista,switch,arista_eos,lab-dc-01,leaf,65001,EOS 4.28.0F
