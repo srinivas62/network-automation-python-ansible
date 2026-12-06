@@ -1,0 +1,46 @@
+# Network device inventory — SAMPLE / LAB data only.
+# Hostnames and IPs are documentation addresses (RFC 5737 / RFC 1918).
+# No real device is referenced. Credentials are NEVER stored here —
+# see group_vars/all.yml and .env.example.
+---
+devices:
+  - hostname: core-rtr-01
+    management_ip: 10.0.0.11
+    vendor: cisco
+    device_type: router
+    platform: cisco_ios
+    site: lab-dc-01
+    role: spine
+    asn: 65001
+    os_version: "IOS XE 17.9.4"
+    serial: SAMPLE-FOC00000001
+  - hostname: core-rtr-02
+    management_ip: 10.0.0.12
+    vendor: cisco
+    device_type: router
+    platform: cisco_ios
+    site: lab-dc-01
+    role: spine
+    asn: 65001
+    os_version: "IOS XE 17.9.4"
+    serial: SAMPLE-FOC00000002
+  - hostname: leaf-sw-01
+    management_ip: 10.0.0.13
+    vendor: cisco
+    device_type: switch
+    platform: cisco_ios
+    site: lab-dc-01
+    role: leaf
+    asn: 65001
+    os_version: "IOS XE 17.9.4"
+    serial: SAMPLE-FOC00000003
+  - hostname: leaf-sw-02
+    management_ip: 10.0.0.14
+    vendor: arista
+    device_type: switch
+    platform: arista_eos
+    site: lab-dc-01
+    role: leaf
+    asn: 65001
+    os_version: "EOS 4.28.0F"
+    serial: SAMPLE-EOS00000004
