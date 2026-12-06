@@ -1,0 +1,9 @@
+---
+# Handlers — run only when a config change is notified.
+- name: Save running config
+  ansible.builtin.debug:
+    msg: "Real-device handler: save running config (ios_command: write memory)"
+
+- name: Verify VLAN after change
+  ansible.builtin.debug:
+    msg: "Real-device handler: verify VLAN with 'show vlan brief'"
