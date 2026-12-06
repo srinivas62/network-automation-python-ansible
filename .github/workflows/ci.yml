@@ -10,6 +10,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.12", "3.13"]
     steps:
@@ -24,7 +25,10 @@ jobs:
           pip install -r requirements.txt
           pip install -r requirements-dev.txt
       - name: Compile all Python files
-        run: python -m py_compile netauto/*.py main.py tests/*.py
+        # find-based, not a bare glob: a glob matching no files used to
+        # make py_compile fail with "No such file or directory" on
+        # intermediate commits during folder-by-folder upload.
+        run: python -m py_compile $(find netauto tests -name '*.py' 2>/dev/null) main.py
       - name: Run pytest
         run: pytest -q
       - name: Run CLI in mock mode
