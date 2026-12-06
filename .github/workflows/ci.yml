@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+      - name: Compile all Python files
+        run: python -m py_compile netauto/*.py main.py tests/*.py
+      - name: Run pytest
+        run: pytest -q
+      - name: Run CLI in mock mode
+        run: |
+          python main.py inventory
+          python main.py discover
+          python main.py health
+          python main.py vlan --host leaf-sw-01 --vlan 40 --name GUEST --port GigabitEthernet1/0/5
+      - name: Lint YAML files
+        run: yamllint -d relaxed inventory/ ansible/ lab/ || true
+      - name: Ansible syntax check (if ansible installed)
+        run: |
+          if command -v ansible-playbook >/dev/null 2>&1; then
+            ansible-playbook ansible/playbooks/backup.yml --syntax-check
+            ansible-playbook ansible/playbooks/health_check.yml --syntax-check
+            ansible-playbook ansible/playbooks/vlan_provision.yml --syntax-check
+            ansible-playbook ansible/playbooks/discovery.yml --syntax-check
+          else
+            echo "ansible-playbook not found — skipping syntax check"
+          fi
