@@ -1,0 +1,13 @@
+{# Interface config for one VLAN spec — access or trunk #}
+{% for port in vlan.ports %}
+interface {{ port }}
+{% if vlan.mode == "access" %}
+ switchport mode access
+ switchport access vlan {{ vlan.vlan_id }}
+{% else %}
+ switchport mode trunk
+ switchport trunk allowed vlan {{ vlan.trunk_vlans | join(',') if vlan.trunk_vlans else vlan.vlan_id }}
+{% endif %}
+ no shutdown
+ exit
+{% endfor %}

@@ -1,0 +1,4 @@
+# Network Health Report — {{ generated_at }}
+{% for device in devices -%}
+- {{ device.hostname }}: {{ device.status }} ({{ device.interfaces_up }}/{{ device.interfaces_total }} interfaces up)
+{% endfor %}
