@@ -1,0 +1,17 @@
+---
+# Shared variables for all devices. No secrets here — ever.
+ansible_connection: network_cli
+ansible_network_os: "{{ platform | default('ios') }}"
+backup_dir: "{{ playbook_dir }}/../backups"
+report_dir: "{{ playbook_dir }}/../reports"
+ntp_servers:
+  - 10.0.0.1
+dns_servers:
+  - 10.0.0.1
+# Credentials: set via environment or Ansible Vault, never in this file.
+#   ansible_user: "{{ lookup('env', 'NETAUTO_USERNAME') }}"
+#   ansible_password: "{{ lookup('env', 'NETAUTO_PASSWORD') }}"
+# Vault example (run: ansible-vault create inventory/group_vars/vault.yml):
+#   vault_ansible_password: !vault |
+#     $ANSIBLE_VAULT;1.1;AES256
+#     <encrypted value — never commit a plaintext password>

@@ -1,0 +1,6 @@
+---
+# Arista EOS defaults. Same VLAN policy, EOS command syntax.
+ansible_network_os: eos
+vlan_policy:
+  expected_access_vlan: 10
+  allowed_trunk_vlans: [10, 20, 30]

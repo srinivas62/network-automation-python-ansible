@@ -1,0 +1,8 @@
+---
+# Cisco IOS defaults.
+ansible_network_os: ios
+ansible_become: true
+ansible_become_method: enable
+vlan_policy:
+  expected_access_vlan: 10
+  allowed_trunk_vlans: [10, 20, 30]
