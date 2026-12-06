@@ -1,0 +1,40 @@
+# Optional mock-device simulator — four tiny containers that answer
+# on the lab management IPs so the Python modules can be exercised
+# against "live" (simulated) endpoints. No real network devices.
+# Usage: docker compose -f lab/docker-compose.yml up -d
+#        docker compose -f lab/docker-compose.yml down
+services:
+  mock-core-rtr-01:
+    image: alpine:latest
+    container_name: mock-core-rtr-01
+    command: ["sleep", "infinity"]
+    networks:
+      labnet:
+        ipv4_address: 10.0.0.11
+  mock-core-rtr-02:
+    image: alpine:latest
+    container_name: mock-core-rtr-02
+    command: ["sleep", "infinity"]
+    networks:
+      labnet:
+        ipv4_address: 10.0.0.12
+  mock-leaf-sw-01:
+    image: alpine:latest
+    container_name: mock-leaf-sw-01
+    command: ["sleep", "infinity"]
+    networks:
+      labnet:
+        ipv4_address: 10.0.0.13
+  mock-leaf-sw-02:
+    image: alpine:latest
+    container_name: mock-leaf-sw-02
+    command: ["sleep", "infinity"]
+    networks:
+      labnet:
+        ipv4_address: 10.0.0.14
+networks:
+  labnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.0.0/24
